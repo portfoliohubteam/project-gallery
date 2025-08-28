@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - PortfolioHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h2><i class="fas fa-rocket"></i> PortfolioHub</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                <li class="nav-item"><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+                <li class="nav-item"><a href="#" id="logout-btn" class="nav-link">Logout</a></li>
+            </ul>
+            <div class="theme-toggle">
+                <input type="checkbox" id="theme-switch" class="theme-checkbox">
+                <label for="theme-switch" class="theme-label">
+                    <i class="fas fa-sun"></i>
+                    <i class="fas fa-moon"></i>
+                    <span class="theme-ball"></span>
+                </label>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container dashboard-container">
+        <div class="dashboard-header">
+            <h1>My Projects</h1>
+            <button class="btn btn-primary" id="add-project-btn">
+                <i class="fas fa-plus"></i> Add New Project
+            </button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+            <!-- Projects will be dynamically loaded here -->
+            <div class="skeleton-project-card"></div>
+            <div class="skeleton-project-card"></div>
+            <div class="skeleton-project-card"></div>
+        </div>
+
+        <!-- Add/Edit Project Modal -->
+        <div id="project-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modal-title">Add New Project</h2>
+                    <button class="close-modal" id="close-modal">&times;</button>
+                </div>
+                <form id="project-form">
+                    <input type="hidden" id="project-id">
+                    <div class="form-group">
+                        <label for="project-title">Project Title</label>
+                        <input type="text" id="project-title" required placeholder="Enter project title">
+                    </div>
+                    <div class="form-group">
+                        <label for="project-image">Image URL</label>
+                        <input type="url" id="project-image" required placeholder="https://example.com/image.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label for="project-description">Description</label>
+                        <textarea id="project-description" required placeholder="Describe your project"
+                            rows="4"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-demo">Demo Link (optional)</label>
+                        <input type="url" id="project-demo" placeholder="https://example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="project-code">Code Link (optional)</label>
+                        <input type="url" id="project-code" placeholder="https://github.com/username/repo">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-project">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Project</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Delete Confirmation Modal -->
+        <div id="delete-modal" class="modal">
+            <div class="modal-content small-modal">
+                <div class="modal-header">
+                    <h2>Confirm Deletion</h2>
+                    <button class="close-modal" id="close-delete-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to delete this project? This action cannot be undone.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="cancel-delete">Cancel</button>
+                    <button class="btn btn-danger" id="confirm-delete">Delete</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2023 PortfolioHub. All rights reserved.</p>
+    </footer>
+
+    <script type="module" src="/js/dashboard.js"></script>
+    <script src="/js/ui.js"></script>
+</body>
+
+</html>

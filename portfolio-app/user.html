@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Portfolio - PortfolioHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h2><i class="fas fa-rocket"></i> PortfolioHub</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                <li class="nav-item"><a href="login.html" class="nav-link">Login</a></li>
+            </ul>
+            <div class="theme-toggle">
+                <input type="checkbox" id="theme-switch" class="theme-checkbox">
+                <label for="theme-switch" class="theme-label">
+                    <i class="fas fa-sun"></i>
+                    <i class="fas fa-moon"></i>
+                    <span class="theme-ball"></span>
+                </label>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container user-container">
+        <section class="user-header" id="user-header">
+            <div class="skeleton-user-avatar"></div>
+            <div class="user-info">
+                <div class="skeleton-user-name"></div>
+                <div class="skeleton-user-bio"></div>
+            </div>
+        </section>
+
+        <section class="user-projects">
+            <h2>Projects</h2>
+            <div class="projects-grid" id="user-projects-grid">
+                <!-- User's projects will be dynamically loaded here -->
+                <div class="skeleton-project-card"></div>
+                <div class="skeleton-project-card"></div>
+                <div class="skeleton-project-card"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2023 PortfolioHub. All rights reserved.</p>
+    </footer>
+
+    <script type="module" src="/js/app.js"></script>
+    <script src="/js/ui.js"></script>
+</body>
+</html>
